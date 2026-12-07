@@ -36,3 +36,13 @@ python manage.py publish_scheduled_chapters
 - `apps/common` — Reportes/moderación, utilidades
 
 Los HTML/CSS/JS de tu plantilla están integrados en `apps/library/templates` y `apps/library/static`.
+
+## Configuración segura obligatoria
+
+Antes de ejecutar cualquier comando Django, configura `DJANGO_SECRET_KEY` con una clave nueva, única y guardada fuera de Git. La aplicación falla si falta esta variable. No reutilices claves publicadas previamente.
+
+Configura `EMAIL_HOST_PASSWORD` mediante el entorno para el buzón SMTP. Si no está definida se mantiene vacía; no existe contraseña incluida en el código. Una credencial ya publicada debe revocarse en su proveedor aunque se retire del repositorio.
+
+`.env.example` contiene únicamente nombres y campos vacíos. Este proyecto usa `os.environ`: copiar la plantilla no carga el archivo automáticamente; inyecta sus valores mediante tu terminal, servicio o gestor de secretos. Nunca publiques `.env`, entornos virtuales, bytecode, bases de datos, sesiones ni copias de seguridad.
+
+Después de configurar el entorno, crea o migra tu propia base de datos con `python manage.py migrate`. La base de datos local no se distribuye con el código.
